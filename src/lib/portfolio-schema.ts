@@ -101,7 +101,11 @@ export const staffMemberInputSchema = z.object({
   department: z.string().trim().min(1, "Pick a department").max(60),
   name: z.string().trim().min(1, "Add a name").max(60),
   title: z.string().trim().min(1, "Add a title").max(80),
-  handle: z.string().trim().replace(/^@/, "").max(40),
+  handle: z
+    .string()
+    .trim()
+    .max(41)
+    .transform((v) => v.replace(/^@/, "")),
 });
 export type StaffMemberInput = z.infer<typeof staffMemberInputSchema>;
 

@@ -216,7 +216,8 @@ export async function liftBan(staffUserId: string, userId: string): Promise<Staf
     .eq("user_id", userId)
     .select("handle");
   if (shown.error) return FAILED;
-  await logAction(userId, shown.data?.[0]?.handle ?? "", "unban", "", staffUserId);
+  const handle: unknown = shown.data?.[0]?.["handle"];
+  await logAction(userId, typeof handle === "string" ? handle : "", "unban", "", staffUserId);
   return { ok: true };
 }
 

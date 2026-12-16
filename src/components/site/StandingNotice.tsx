@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { getMyStandingFn } from "@/lib/staff.functions";
 
@@ -37,11 +36,8 @@ export function StandingNotice() {
       </h2>
       {serious ? (
         <p className="mt-2 font-semibold text-muted-foreground">
-          Visitors can't see your portfolio right now. Read the{" "}
-          <Link to="/rules" className="font-extrabold text-primary underline-offset-4 hover:underline">
-            community rules
-          </Link>{" "}
-          and contact staff on Discord if you think this is a mistake.
+          Visitors can't see your portfolio right now. Contact staff on Discord if you think this
+          is a mistake.
         </p>
       ) : null}
       <ul className="mt-5 grid gap-3">
