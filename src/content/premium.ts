@@ -27,11 +27,11 @@ export const PREMIUM_PERKS: { group: string; items: { label: string; free: boole
 
 export const PREMIUM_FAQ: { q: string; a: string }[] = [
   {
-    q: "How do I get Premium?",
-    a: "Premium is handled inside our Discord server. Join, open the Premium channel and follow the steps there.",
+    q: "When can I get Premium?",
+    a: "Premium isn't on sale yet. Join the Discord and you'll hear about it there first.",
   },
   {
-    q: "Where does the money go?",
+    q: "Where will the money go?",
     a: "Back into the community: game jam prizes, events and the cost of running RoCreators.",
   },
   {

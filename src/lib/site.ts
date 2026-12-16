@@ -5,8 +5,7 @@ export const SITE = {
   tagline: "A place for Roblox developers.",
   description:
     "RoCreators is a Roblox developer community. Connect with creators, showcase your work, discover opportunities and find talented developers.",
-  // Replace with the community's real invite link.
-  discordUrl: "https://discord.com/",
+  discordUrl: "https://discord.gg/j8jSZJ3GC",
   locale: "en",
 } as const;
 

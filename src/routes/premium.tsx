@@ -12,7 +12,7 @@ import { PREMIUM_FAQ, PREMIUM_PERKS } from "@/content/premium";
 import { SITE } from "@/lib/site";
 
 const TITLE = `Premium — ${SITE.name}`;
-const DESCRIPTION = `${SITE.name} Premium is for members who want extra perks and want to back the community that helps them build.`;
+const DESCRIPTION = `${SITE.name} Premium is coming soon: extra perks for members who want to back the community that helps them build.`;
 
 export const Route = createFileRoute("/premium")({
   head: () => ({
@@ -46,12 +46,17 @@ function PremiumPage() {
   return (
     <>
       <PageHero title="Premium" description={DESCRIPTION}>
-        <DiscordButton size="lg">Get Premium on Discord</DiscordButton>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="rounded-xl border border-primary/50 bg-primary/12 px-4 py-2.5 font-extrabold text-primary">
+            Coming soon
+          </span>
+          <DiscordButton size="lg">Join Discord to hear first</DiscordButton>
+        </div>
       </PageHero>
 
       <section className="shell reveal pb-24">
         <h2 className="display text-4xl sm:text-6xl">
-          Compare every <span className="text-primary">perk.</span>
+          What Premium <span className="text-primary">will include.</span>
         </h2>
         <div className="relative mt-10 overflow-x-auto rounded-3xl border border-border bg-card/70">
           <table className="w-full min-w-[34rem] border-collapse text-left">
