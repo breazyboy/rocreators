@@ -4,7 +4,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, ImagePlus, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { toast } from "sonner";
+import { AiWriter } from "@/components/site/AiWriter";
 import { MemberAvatar } from "@/components/site/MemberAvatar";
+import { StandingNotice } from "@/components/site/StandingNotice";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -112,6 +114,8 @@ function DashboardPage() {
           </div>
         ) : null}
       </div>
+
+      {userId ? <StandingNotice /> : null}
 
       {!userId || query.isPending ? (
         <div className="mt-16 flex items-center gap-3 font-bold text-muted-foreground" role="status">
@@ -425,7 +429,7 @@ function PortfolioForm({
       </Card>
 
       <Card title="About you">
-        <Field id="bio" label="Bio" error={errors["bio"]}>
+        <Field id="bio" label="About me" error={errors["bio"]}>
           <Textarea
             id="bio"
             value={form.bio}
@@ -433,6 +437,11 @@ function PortfolioForm({
             rows={6}
             onChange={(e) => set("bio", e.target.value)}
             className={field}
+          />
+          <AiWriter
+            kind="bio"
+            context={{ display_name: form.display_name, specialties: form.specialties, skills: form.skills }}
+            onUse={(text) => set("bio", text)}
           />
         </Field>
         <Field
@@ -448,6 +457,11 @@ function PortfolioForm({
             rows={6}
             onChange={(e) => set("experience", e.target.value)}
             className={field}
+          />
+          <AiWriter
+            kind="experience"
+            context={{ display_name: form.display_name, specialties: form.specialties, skills: form.skills }}
+            onUse={(text) => set("experience", text)}
           />
         </Field>
         <Field

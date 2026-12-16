@@ -1,10 +1,15 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BriefcaseBusiness, Images, Trophy, UsersRound } from "lucide-react";
+import logo from "@/assets/rocreators-logo.png.asset.json";
+import { CornerBlobs } from "@/components/site/CornerBlobs";
 import { DiscordButton } from "@/components/site/DiscordButton";
+import { PortfolioCardView } from "@/components/site/PortfolioCardView";
 import { SpecialtyMarquee } from "@/components/site/SpecialtyMarquee";
 import { WaveBackdrop } from "@/components/site/WaveBackdrop";
 import { Button } from "@/components/ui/button";
 import { TESTIMONIALS } from "@/content/testimonials";
+import { homeQuery } from "@/lib/portfolio-queries";
 import { SITE } from "@/lib/site";
 
 const TITLE = `${SITE.name} — ${SITE.tagline}`;
@@ -22,8 +27,12 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(homeQuery()),
   component: Index,
 });
+
+// Each quote sits a little lower than the one before it on wide screens.
+const STAGGER = ["", "lg:mt-12", "lg:mt-24"] as const;
 
 const PILLARS = [
   {
@@ -57,26 +66,50 @@ const PILLARS = [
 ] as const;
 
 function Index() {
+  const { data } = useSuspenseQuery(homeQuery());
   return (
     <>
-      <section className="relative isolate flex min-h-[46rem] items-end overflow-hidden sm:min-h-[52rem]">
-        <WaveBackdrop className="-z-10" />
+      <section className="relative isolate overflow-hidden">
+        <WaveBackdrop className="-z-20" />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-b from-transparent to-background"
+          className="absolute inset-x-0 bottom-0 -z-20 h-1/3 bg-linear-to-b from-transparent to-background"
         />
-        <div className="shell pt-72 pb-20 sm:pt-80 sm:pb-24">
-          <h1 className="display rise max-w-4xl text-6xl sm:text-8xl">
-            A place for Roblox <span className="text-primary">developers.</span>
+        <CornerBlobs />
+        <div className="shell flex flex-col items-center pt-36 pb-24 text-center sm:pt-44 sm:pb-32">
+          <img
+            src={logo.url}
+            alt=""
+            width={900}
+            height={155}
+            fetchPriority="high"
+            className="rise h-auto w-64 sm:w-96 lg:w-[30rem]"
+          />
+          {data.members !== null ? (
+            <p className="rise mt-8 text-sm font-bold text-muted-foreground" style={{ animationDelay: "60ms" }}>
+              <span className="font-extrabold text-foreground">{data.members.toLocaleString("en-US")}</span>{" "}
+              members
+            </p>
+          ) : null}
+          <h1
+            className="display rise mt-6 max-w-4xl text-5xl sm:text-7xl lg:text-8xl"
+            style={{ animationDelay: "100ms" }}
+          >
+            A place for
+            <br />
+            Roblox developers.
           </h1>
           <p
             className="rise mt-7 max-w-2xl text-lg font-semibold text-muted-foreground sm:text-xl"
-            style={{ animationDelay: "100ms" }}
+            style={{ animationDelay: "160ms" }}
           >
             Connect with creators, showcase your work, discover opportunities, find talented
             developers, and grow alongside the {SITE.name} community.
           </p>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: "200ms" }}>
+          <div
+            className="rise mt-9 flex flex-wrap justify-center gap-3"
+            style={{ animationDelay: "220ms" }}
+          >
             <DiscordButton size="lg" />
             <Button asChild variant="outline" size="lg">
               <Link to="/community">
@@ -89,44 +122,63 @@ function Index() {
 
       <SpecialtyMarquee />
 
-      <section className="shell grid gap-12 py-24 sm:py-32 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <div className="reveal lg:sticky lg:top-28 lg:self-start">
-          <h2 className="display text-6xl sm:text-8xl">
-            Why
-            <br />
-            people
-            <br />
-            <span className="text-primary">stay.</span>
-          </h2>
-          <p className="mt-6 text-lg font-semibold text-muted-foreground">
-            A few things members have actually said.
-          </p>
+      <section className="relative isolate overflow-hidden">
+        <WaveBackdrop flip className="-z-10 opacity-35" />
+        <div className="shell py-24 sm:py-32">
+          <div className="reveal text-center">
+            <h2 className="display text-5xl sm:text-6xl">Why people stay.</h2>
+            <p className="mt-5 text-lg font-semibold text-muted-foreground">
+              A few things members have actually said.
+            </p>
+          </div>
+          <ul className="mt-16 grid gap-10 lg:grid-cols-3 lg:items-start lg:gap-6">
+            {TESTIMONIALS.map((t, i) => (
+              <li key={t.name} className={`reveal ${STAGGER[i % STAGGER.length] ?? ""}`}>
+                <figure className="border-t border-border pt-8">
+                  <blockquote className="display text-xl leading-snug sm:text-2xl">
+                    “{t.quote}”
+                  </blockquote>
+                  <figcaption className="mt-6">
+                    <span className="inline-block rounded-md bg-primary/12 px-2 py-0.5 text-sm font-bold text-primary">
+                      @{t.name}
+                    </span>
+                    <span className="mt-2 block text-sm font-extrabold text-muted-foreground">
+                      {t.role}
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="grid gap-5">
-          {TESTIMONIALS.map((t) => (
-            <li key={t.name} className="reveal">
-              <figure className="rounded-3xl border border-border bg-card/70 p-7 sm:p-9">
-                <blockquote className="display text-2xl leading-snug sm:text-3xl">
-                  <span aria-hidden="true" className="text-primary">
-                    “
-                  </span>
-                  {t.quote}
-                  <span aria-hidden="true" className="text-primary">
-                    ”
-                  </span>
-                </blockquote>
-                <figcaption className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="font-extrabold">
-                    <span className="text-primary">@</span>
-                    {t.name}
-                  </span>
-                  <span className="text-sm font-bold text-muted-foreground">{t.role}</span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
       </section>
+
+      {data.featured.length > 0 ? (
+        <section className="border-t border-border">
+          <div className="shell py-24 sm:py-28">
+            <div className="reveal flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="display text-4xl sm:text-5xl">Featured creators.</h2>
+                <p className="mt-4 text-lg font-semibold text-muted-foreground">
+                  Portfolios our staff think you should see.
+                </p>
+              </div>
+              <Button asChild variant="outline">
+                <Link to="/portfolios">
+                  All portfolios <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {data.featured.map((p) => (
+                <li key={p.handle} className="reveal">
+                  <PortfolioCardView portfolio={p} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
 
       <section className="border-t border-border bg-card/30">
         <div className="shell py-24 sm:py-32">

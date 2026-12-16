@@ -14,6 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
+      member_bans: {
+        Row: {
+          created_at: string
+          created_by: string
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          reason?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      moderation_actions: {
+        Row: {
+          action: string
+          created_at: string
+          handle: string
+          id: string
+          reason: string
+          staff_user_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          handle?: string
+          id?: string
+          reason?: string
+          staff_user_id: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          handle?: string
+          id?: string
+          reason?: string
+          staff_user_id?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       portfolio_projects: {
         Row: {
           created_at: string
@@ -79,6 +132,7 @@ export type Database = {
           created_at: string
           display_name: string
           experience: string
+          featured: boolean
           handle: string
           headline: string
           id: string
@@ -88,6 +142,7 @@ export type Database = {
           skills: string[]
           socials: NonNullable<Json>
           specialties: string[]
+          staff_hidden: boolean
           updated_at: string
           user_id: string
         }
@@ -98,6 +153,7 @@ export type Database = {
           created_at?: string
           display_name: string
           experience?: string
+          featured?: boolean
           handle: string
           headline?: string
           id?: string
@@ -107,6 +163,7 @@ export type Database = {
           skills?: string[]
           socials?: NonNullable<Json>
           specialties?: string[]
+          staff_hidden?: boolean
           updated_at?: string
           user_id: string
         }
@@ -116,6 +173,7 @@ export type Database = {
           created_at?: string
           display_name?: string
           experience?: string
+          featured?: boolean
           handle?: string
           headline?: string
           id?: string
@@ -125,7 +183,61 @@ export type Database = {
           skills?: string[]
           socials?: NonNullable<Json>
           specialties?: string[]
+          staff_hidden?: boolean
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      staff_members: {
+        Row: {
+          created_at: string
+          department: string
+          handle: string | null
+          id: string
+          name: string
+          position: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          department: string
+          handle?: string | null
+          id?: string
+          name: string
+          position?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          department?: string
+          handle?: string | null
+          id?: string
+          name?: string
+          position?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
         }
         Relationships: []
@@ -149,10 +261,16 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner" | "staff"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -279,6 +397,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner", "staff"],
+    },
   },
 } as const

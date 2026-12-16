@@ -1,5 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { LogOut, Menu, Settings, UserRound, X } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
+import { LogOut, Menu, Settings, ShieldCheck, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +15,7 @@ import {
 import { useAuthActions } from "@/hooks/use-auth-actions";
 import { lovable } from "@/integrations/lovable-client";
 import { NAV_LINKS, SITE } from "@/lib/site";
+import { getMyAccessFn } from "@/lib/staff.functions";
 import { cn } from "@/lib/utils";
 import { DiscordButton } from "./DiscordButton";
 import { Logo } from "./Logo";
@@ -28,6 +31,13 @@ export function Header() {
   const auth = useAuthActions();
   const user = session?.user;
   const userName = user?.name ?? user?.email ?? "Member";
+  const loadAccess = useServerFn(getMyAccessFn);
+  const access = useQuery({
+    queryKey: ["my-access", user?.id],
+    queryFn: () => loadAccess(),
+    enabled: !!user,
+    staleTime: 5 * 60_000,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -84,6 +94,13 @@ export function Header() {
                       <UserRound /> My portfolio
                     </Link>
                   </DropdownMenuItem>
+                  {access.data?.staff ? (
+                    <DropdownMenuItem asChild>
+                      <Link to="/staff-tools">
+                        <ShieldCheck /> Staff tools
+                      </Link>
+                    </DropdownMenuItem>
+                  ) : null}
                   <DropdownMenuItem onSelect={auth.openAccount}>
                     <Settings /> Manage account
                   </DropdownMenuItem>

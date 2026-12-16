@@ -126,6 +126,20 @@ export async function getCommunitySnapshot(db: Db) {
   };
 }
 
+/** Portfolios staff picked for the home page. */
+export async function getFeatured(db: Db): Promise<PortfolioCard[]> {
+  const { data, error } = await db
+    .from("portfolios")
+    .select(CARD_COLUMNS)
+    .eq("published", true)
+    .eq("featured", true)
+    .order("updated_at", { ascending: false })
+    .order("id")
+    .limit(6);
+  if (error) throw new Error("Could not load featured creators");
+  return (data ?? []) as PortfolioCard[];
+}
+
 const BUCKET = "portfolio-media";
 
 function mediaPath(url: string | null | undefined, userId: string): string | null {

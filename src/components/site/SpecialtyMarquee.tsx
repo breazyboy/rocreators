@@ -14,25 +14,19 @@ export function SpecialtyMarquee() {
           <li key={w}>{w}</li>
         ))}
       </ul>
-      <div aria-hidden="true" className="overflow-hidden py-7 sm:py-9">
+      <div aria-hidden="true" className="overflow-hidden py-6">
         <div
           className="marquee-track flex w-max"
           style={{ animationPlayState: paused ? "paused" : "running" }}
         >
           {[0, 1].map((copy) => (
             <div key={copy} className="flex shrink-0 items-center">
-              {WORDS.map((w, i) => (
-                <span key={w} className="flex items-center">
-                  <span
-                    className={
-                      i % 2 === 0
-                        ? "display px-6 text-4xl whitespace-nowrap text-foreground sm:px-9 sm:text-6xl"
-                        : "display px-6 text-4xl whitespace-nowrap text-primary sm:px-9 sm:text-6xl"
-                    }
-                  >
-                    {w}
-                  </span>
-                  <span className="size-3 rounded-full bg-dot sm:size-4" />
+              {WORDS.map((w) => (
+                <span
+                  key={w}
+                  className="mx-1.5 rounded-xl border border-border bg-card/80 px-5 py-2.5 text-[15px] font-extrabold whitespace-nowrap text-foreground/90 sm:mx-2"
+                >
+                  {w}
                 </span>
               ))}
             </div>

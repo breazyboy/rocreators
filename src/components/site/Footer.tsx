@@ -48,9 +48,26 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border">
-        <p className="shell py-6 text-sm font-bold text-muted-foreground">
+        <p className="shell pt-6 pb-3 text-sm font-bold text-muted-foreground">
           © {new Date().getFullYear()} {SITE.name}. Built by developers, for developers.
         </p>
+        <ul className="shell flex flex-wrap gap-x-6 gap-y-2 pb-6 text-sm">
+          <li>
+            <Link to="/rules" className={footLink}>
+              Community rules
+            </Link>
+          </li>
+          <li>
+            <Link to="/privacy" className={footLink}>
+              Privacy
+            </Link>
+          </li>
+          <li>
+            <Link to="/terms" className={footLink}>
+              Terms
+            </Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );

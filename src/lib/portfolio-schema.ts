@@ -66,6 +66,62 @@ export const projectInputSchema = z.object({
 });
 export type ProjectInput = z.infer<typeof projectInputSchema>;
 
+/** Rough notes a member gives the AI writer, plus the details it may lean on. */
+export const AI_WRITE_KINDS = ["bio", "experience"] as const;
+export const aiWriteInputSchema = z.object({
+  kind: z.enum(AI_WRITE_KINDS),
+  notes: z
+    .string()
+    .trim()
+    .min(20, "Add a few details first, at least a sentence or two")
+    .max(1500, "Keep your notes under 1,500 characters"),
+  display_name: z.string().trim().max(60),
+  specialties: z.array(z.string().max(40)).max(MAX_SPECIALTIES),
+  skills: z.array(z.string().max(30)).max(MAX_SKILLS),
+});
+export type AiWriteInput = z.infer<typeof aiWriteInputSchema>;
+
+/** What staff can do to a portfolio. Anything that restricts a member needs a written reason. */
+export const MODERATION_ACTIONS = ["warn", "hide", "restore", "delete", "ban", "feature", "unfeature"] as const;
+export type ModerationAction = (typeof MODERATION_ACTIONS)[number];
+export const REASON_REQUIRED: readonly ModerationAction[] = ["warn", "hide", "delete", "ban"];
+export const moderationInputSchema = z
+  .object({
+    handle: z.string().trim().toLowerCase().regex(HANDLE_PATTERN),
+    action: z.enum(MODERATION_ACTIONS),
+    reason: z.string().trim().max(500),
+  })
+  .refine((v) => !REASON_REQUIRED.includes(v.action) || v.reason.length >= 5, {
+    message: "Write a short reason the member will see",
+    path: ["reason"],
+  });
+
+export const staffMemberInputSchema = z.object({
+  id: z.string().uuid().optional(),
+  department: z.string().trim().min(1, "Pick a department").max(60),
+  name: z.string().trim().min(1, "Add a name").max(60),
+  title: z.string().trim().min(1, "Add a title").max(80),
+  handle: z.string().trim().replace(/^@/, "").max(40),
+});
+export type StaffMemberInput = z.infer<typeof staffMemberInputSchema>;
+
+export type StaffMemberRow = { id: string; department: string; name: string; title: string; handle: string | null };
+
+export type MemberNotice = { id: string; action: string; reason: string; created_at: string };
+export type MemberStanding = { hidden: boolean; banned: { reason: string } | null; notices: MemberNotice[] };
+
+export type StaffPortfolioRow = {
+  handle: string;
+  display_name: string;
+  published: boolean;
+  staff_hidden: boolean;
+  featured: boolean;
+  banned: boolean;
+  role: "owner" | "staff" | null;
+  created_at: string;
+};
+export type BanRow = { user_id: string; handle: string; reason: string; created_at: string };
+
 export type PortfolioCard = {
   handle: string;
   display_name: string;

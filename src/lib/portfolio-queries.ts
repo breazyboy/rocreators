@@ -1,10 +1,18 @@
 import { queryOptions } from "@tanstack/react-query";
 import {
   getCommunitySnapshotFn,
+  getHomeFn,
   getLeaderboardFn,
   getPortfolioFn,
   listPortfoliosFn,
 } from "./portfolios.functions";
+import { listStaffFn } from "./staff.functions";
+
+export const homeQuery = () =>
+  queryOptions({ queryKey: ["home"], queryFn: () => getHomeFn(), staleTime: 60_000 });
+
+export const staffListQuery = () =>
+  queryOptions({ queryKey: ["staff-list"], queryFn: () => listStaffFn(), staleTime: 30_000 });
 
 export const portfoliosQuery = (deps: { q: string; specialty: string; page: number }) =>
   queryOptions({

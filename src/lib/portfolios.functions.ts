@@ -8,8 +8,11 @@ import {
   portfolioInputSchema,
   projectInputSchema,
 } from "./portfolio-schema";
+import { getDiscordMemberCount } from "./discord.server";
+import { SITE } from "./site";
 import {
   getCommunitySnapshot,
+  getFeatured,
   getLeaderboard,
   getPortfolioBy,
   listPortfolios,
@@ -37,6 +40,17 @@ export const getLeaderboardFn = createServerFn({ method: "GET" }).handler(async 
 export const getCommunitySnapshotFn = createServerFn({ method: "GET" }).handler(async () =>
   getCommunitySnapshot(publicDb()),
 );
+
+export const getHomeFn = createServerFn({ method: "GET" }).handler(async () => {
+  const [members, featured] = await Promise.all([
+    getDiscordMemberCount(SITE.discordUrl),
+    getFeatured(publicDb()).catch((error) => {
+      console.error(error);
+      return [];
+    }),
+  ]);
+  return { members, featured };
+});
 
 export const getMyPortfolioFn = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
