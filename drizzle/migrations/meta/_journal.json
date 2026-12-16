@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797440072515,
+      "tag": "0000_create_portfolios",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797440827794,
+      "tag": "0001_members_read_own_media",
+      "breakpoints": true
+    }
+  ]
+}
