@@ -14,6 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      discord_verifications: {
+        Row: {
+          discord_id: string
+          discord_username: string
+          roblox_id: number
+          roblox_username: string
+          verified_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          discord_id: string
+          discord_username: string
+          roblox_id: number
+          roblox_username: string
+          verified_at?: string
+        }
+        Update: {
+          discord_id?: string
+          discord_username?: string
+          roblox_id?: number
+          roblox_username?: string
+          verified_at?: string
+        }
+        Relationships: []
+      }
       member_bans: {
         Row: {
           created_at: string
@@ -239,6 +264,62 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      verification_attempts: {
+        Row: {
+          created_at: string
+          detail: string
+          discord_id: string
+          id: string
+          outcome: string
+          roblox_id: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          detail?: string
+          discord_id: string
+          id?: string
+          outcome: string
+          roblox_id?: number | null
+        }
+        Update: {
+          created_at?: string
+          detail?: string
+          discord_id?: string
+          id?: string
+          outcome?: string
+          roblox_id?: number | null
+        }
+        Relationships: []
+      }
+      verification_challenges: {
+        Row: {
+          created_at: string
+          discord_id: string
+          expires_at: string
+          phrase: string
+          roblox_id: number
+          roblox_username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          discord_id: string
+          expires_at: string
+          phrase: string
+          roblox_id: number
+          roblox_username: string
+        }
+        Update: {
+          created_at?: string
+          discord_id?: string
+          expires_at?: string
+          phrase?: string
+          roblox_id?: number
+          roblox_username?: string
         }
         Relationships: []
       }

@@ -21,6 +21,8 @@ import { Route as PortfoliosIndexRouteImport } from './routes/portfolios.index'
 import { Route as PortfoliosHandleRouteImport } from './routes/portfolios.$handle'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiMediaSplatRouteImport } from './routes/api/media.$'
+import { Route as ApiPublicDiscordCallbackRouteImport } from './routes/api/public/discord/callback'
+import { Route as ApiPublicDiscordLoginRouteImport } from './routes/api/public/discord/login'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -81,6 +83,17 @@ const ApiMediaSplatRoute = ApiMediaSplatRouteImport.update({
   path: '/api/media/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicDiscordCallbackRoute =
+  ApiPublicDiscordCallbackRouteImport.update({
+    id: '/api/public/discord/callback',
+    path: '/api/public/discord/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicDiscordLoginRoute = ApiPublicDiscordLoginRouteImport.update({
+  id: '/api/public/discord/login',
+  path: '/api/public/discord/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,6 +107,8 @@ export interface FileRoutesByFullPath {
   '/portfolios/': typeof PortfoliosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
+  '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
+  '/api/public/discord/login': typeof ApiPublicDiscordLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,6 +122,8 @@ export interface FileRoutesByTo {
   '/portfolios': typeof PortfoliosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
+  '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
+  '/api/public/discord/login': typeof ApiPublicDiscordLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -122,6 +139,8 @@ export interface FileRoutesById {
   '/portfolios/': typeof PortfoliosIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
+  '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
+  '/api/public/discord/login': typeof ApiPublicDiscordLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -137,6 +156,8 @@ export interface FileRouteTypes {
     | '/portfolios/'
     | '/api/auth/$'
     | '/api/media/$'
+    | '/api/public/discord/callback'
+    | '/api/public/discord/login'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -150,6 +171,8 @@ export interface FileRouteTypes {
     | '/portfolios'
     | '/api/auth/$'
     | '/api/media/$'
+    | '/api/public/discord/callback'
+    | '/api/public/discord/login'
   id:
     | '__root__'
     | '/'
@@ -164,6 +187,8 @@ export interface FileRouteTypes {
     | '/portfolios/'
     | '/api/auth/$'
     | '/api/media/$'
+    | '/api/public/discord/callback'
+    | '/api/public/discord/login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -178,6 +203,8 @@ export interface RootRouteChildren {
   PortfoliosIndexRoute: typeof PortfoliosIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiMediaSplatRoute: typeof ApiMediaSplatRoute
+  ApiPublicDiscordCallbackRoute: typeof ApiPublicDiscordCallbackRoute
+  ApiPublicDiscordLoginRoute: typeof ApiPublicDiscordLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -266,6 +293,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMediaSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/discord/callback': {
+      id: '/api/public/discord/callback'
+      path: '/api/public/discord/callback'
+      fullPath: '/api/public/discord/callback'
+      preLoaderRoute: typeof ApiPublicDiscordCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/discord/login': {
+      id: '/api/public/discord/login'
+      path: '/api/public/discord/login'
+      fullPath: '/api/public/discord/login'
+      preLoaderRoute: typeof ApiPublicDiscordLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -292,6 +333,8 @@ const rootRouteChildren: RootRouteChildren = {
   PortfoliosIndexRoute: PortfoliosIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiMediaSplatRoute: ApiMediaSplatRoute,
+  ApiPublicDiscordCallbackRoute: ApiPublicDiscordCallbackRoute,
+  ApiPublicDiscordLoginRoute: ApiPublicDiscordLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
