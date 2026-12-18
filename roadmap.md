@@ -17,3 +17,8 @@
 - Tools for staff to review, hide or remove portfolios, and to edit the staff list without a code change.
 - Leaderboard based on Discord activity; it currently ranks by portfolio content.
 - Privacy policy and terms pages.
+
+## Discord and Roblox verification (requested 18 Dec 2026, brief in the uploaded "Discord Roblox Verification" file)
+- Discord bot connection "ijava's Discord" (bot "RoCreators") is linked, but the bot is in no server yet. Waiting on the owner to add it to "RoCreators - Roblox Developers" with Manage Roles and to place its role above Verified and Unverified.
+- Waiting on the owner: Discord application Client ID and Client Secret for member Discord login (ask with the secure form once the callback address exists), and how new joiners get the Unverified role (the site cannot listen for joins live).
+- Not started: verification page (Discord login, Roblox profile phrase check, role swap, success screen), tables for links and attempt log.
