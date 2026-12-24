@@ -39,6 +39,334 @@ export type Database = {
         }
         Relationships: []
       }
+      marketplace_challenges: {
+        Row: {
+          expires_at: string
+          phrase: string
+          roblox_id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          expires_at: string
+          phrase: string
+          roblox_id: number
+          user_id: string
+        }
+        Update: {
+          expires_at?: string
+          phrase?: string
+          roblox_id?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      marketplace_links: {
+        Row: {
+          roblox_id: number
+          user_id: string
+          username: string
+          verified_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          roblox_id: number
+          user_id: string
+          username: string
+          verified_at?: string
+        }
+        Update: {
+          roblox_id?: number
+          user_id?: string
+          username?: string
+          verified_at?: string
+        }
+        Relationships: []
+      }
+      marketplace_listings: {
+        Row: {
+          accept_offers: boolean
+          assets: string
+          category: string
+          conditions: string
+          created_at: string
+          currency: string
+          description: string
+          featured: boolean
+          id: string
+          minimum_offer: number
+          name: string
+          place_id: number
+          price: number
+          roblox_id: number
+          screenshots: string[]
+          seller_id: string
+          seller_name: string
+          staff_note: string
+          stats: NonNullable<Json>
+          status: string
+          thumbnail: string
+          universe_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          accept_offers?: boolean
+          assets?: string
+          category: string
+          conditions?: string
+          created_at?: string
+          currency: string
+          description: string
+          featured?: boolean
+          id?: string
+          minimum_offer?: number
+          name: string
+          place_id: number
+          price: number
+          roblox_id: number
+          screenshots?: string[]
+          seller_id: string
+          seller_name: string
+          staff_note?: string
+          stats?: NonNullable<Json>
+          status?: string
+          thumbnail?: string
+          universe_id: number
+        }
+        Update: {
+          accept_offers?: boolean
+          assets?: string
+          category?: string
+          conditions?: string
+          created_at?: string
+          currency?: string
+          description?: string
+          featured?: boolean
+          id?: string
+          minimum_offer?: number
+          name?: string
+          place_id?: number
+          price?: number
+          roblox_id?: number
+          screenshots?: string[]
+          seller_id?: string
+          seller_name?: string
+          staff_note?: string
+          stats?: NonNullable<Json>
+          status?: string
+          thumbnail?: string
+          universe_id?: number
+        }
+        Relationships: []
+      }
+      marketplace_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          listing_id: string
+          recipient_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          recipient_id: string
+          sender_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          recipient_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_messages_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_offers: {
+        Row: {
+          amount: number
+          buyer_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          listing_id: string
+          seller_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          buyer_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          listing_id: string
+          seller_id: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          buyer_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          listing_id?: string
+          seller_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_offers_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_reports: {
+        Row: {
+          created_at: string
+          id: string
+          listing_id: string
+          reason: string
+          resolved: boolean
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          listing_id: string
+          reason: string
+          resolved?: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          listing_id?: string
+          reason?: string
+          resolved?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_reports_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_saves: {
+        Row: {
+          listing_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          listing_id: string
+          user_id: string
+        }
+        Update: {
+          listing_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_saves_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      marketplace_suspensions: {
+        Row: {
+          created_at: string
+          reason: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          reason: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          reason?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      marketplace_transactions: {
+        Row: {
+          amount: number
+          buyer_confirmed: boolean
+          buyer_id: string
+          created_at: string
+          currency: string
+          id: string
+          listing_id: string
+          note: string
+          seller_confirmed: boolean
+          seller_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          buyer_confirmed?: boolean
+          buyer_id: string
+          created_at?: string
+          currency: string
+          id?: string
+          listing_id: string
+          note?: string
+          seller_confirmed?: boolean
+          seller_id: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          buyer_confirmed?: boolean
+          buyer_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          listing_id?: string
+          note?: string
+          seller_confirmed?: boolean
+          seller_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_transactions_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       member_bans: {
         Row: {
           created_at: string
@@ -340,6 +668,15 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      marketplace_stats: {
+        Row: {
+          active: number | null
+          sellers: number | null
+          sold: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
@@ -348,6 +685,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      marketplace_action: {
+        Args: {
+          actor: string
+          detail?: string
+          operation: string
+          target: string
+          value?: number
+        }
+        Returns: string
       }
     }
     Enums: {
