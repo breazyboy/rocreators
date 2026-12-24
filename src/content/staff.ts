@@ -1,3 +1,5 @@
+import { SITE } from "@/lib/site";
+
 // The departments shown on the Staff page, in order. The people in each one
 // are managed in the staff tools and stored in the database.
 export type StaffDepartment = { name: string; description: string };
@@ -5,7 +7,7 @@ export type StaffDepartment = { name: string; description: string };
 export const STAFF_DEPARTMENTS: StaffDepartment[] = [
   {
     name: "Leadership",
-    description: "Set the direction for RoCreators and look after every team below.",
+    description: `Set the direction for ${SITE.name} and look after every team below.`,
   },
   {
     name: "Moderators",

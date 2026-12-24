@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="border-t border-border bg-card/40">
       <div className="shell grid gap-10 py-14 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
-          <Logo className="h-8" />
+          <Logo className="w-64" />
           <p className="mt-5 max-w-sm font-semibold text-muted-foreground">
             A home for Roblox developers to share work, find people and keep building.
           </p>

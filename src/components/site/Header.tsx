@@ -19,7 +19,7 @@ import { Logo } from "./Logo";
 import { MemberAvatar } from "./MemberAvatar";
 
 const navLink =
-  "rounded-xl px-4 py-2 text-[15px] font-extrabold text-muted-foreground transition duration-200 hover:bg-primary/10 hover:text-foreground data-[status=active]:text-foreground";
+  "rounded-xl px-3 py-2 text-[15px] font-extrabold text-muted-foreground transition duration-200 hover:bg-primary/10 hover:text-foreground data-[status=active]:text-foreground";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -50,10 +50,10 @@ export function Header() {
       >
         <nav aria-label="Main" className="shell flex h-18 items-center justify-between gap-4">
           <Link to="/" aria-label={`${SITE.name} home`} className="flex shrink-0 items-center">
-            <Logo className="h-7 sm:h-8" />
+            <Logo className="w-40 sm:w-44" />
           </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center gap-1 xl:flex">
             {NAV_LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} activeOptions={{ exact: l.to === "/" }} className={navLink}>
@@ -104,7 +104,7 @@ export function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((o) => !o)}
-              className="grid size-11 place-items-center rounded-xl border border-border bg-card/75 lg:hidden"
+              className="grid size-11 place-items-center rounded-xl border border-border bg-card/75 xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -112,7 +112,7 @@ export function Header() {
         </nav>
 
         {open ? (
-          <div id="mobile-menu" className="shell pb-6 lg:hidden">
+          <div id="mobile-menu" className="shell pb-6 xl:hidden">
             <ul className="grid gap-1">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>

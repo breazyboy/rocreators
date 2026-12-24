@@ -1,3 +1,5 @@
+import { SITE } from "@/lib/site";
+
 export const PREMIUM_PERKS: { group: string; items: { label: string; free: boolean; premium: boolean }[] }[] = [
   {
     group: "On the site",
@@ -32,7 +34,7 @@ export const PREMIUM_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Where will the money go?",
-    a: "Back into the community: game jam prizes, events and the cost of running RoCreators.",
+    a: `Back into the community: game jam prizes, events and the cost of running ${SITE.name}.`,
   },
   {
     q: "Do I need Premium to post a portfolio?",

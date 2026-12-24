@@ -1,8 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BriefcaseBusiness, Images, Trophy, UsersRound } from "lucide-react";
-import logo from "@/assets/rocreators-logo.png.asset.json";
-import { CornerBlobs } from "@/components/site/CornerBlobs";
+import logo from "@/assets/spider-uncopylocked-logo.png.asset.json";
 import { DiscordButton } from "@/components/site/DiscordButton";
 import { PortfolioCardView } from "@/components/site/PortfolioCardView";
 import { SpecialtyMarquee } from "@/components/site/SpecialtyMarquee";
@@ -75,15 +74,14 @@ function Index() {
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 -z-20 h-1/3 bg-linear-to-b from-transparent to-background"
         />
-        <CornerBlobs />
         <div className="shell flex flex-col items-center pt-36 pb-24 text-center sm:pt-44 sm:pb-32">
           <img
             src={logo.url}
             alt=""
-            width={900}
-            height={155}
+            width={1920}
+            height={310}
             fetchPriority="high"
-            className="rise h-auto w-64 sm:w-96 lg:w-[30rem]"
+            className="rise h-auto w-full max-w-[42rem]"
           />
           {data.members !== null ? (
             <p className="rise mt-8 text-sm font-bold text-muted-foreground" style={{ animationDelay: "60ms" }}>

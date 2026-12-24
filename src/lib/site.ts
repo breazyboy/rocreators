@@ -1,10 +1,10 @@
 // Single source for brand name, external links and navigation, so a rename or
 // a new Discord invite is a one-line change.
 export const SITE = {
-  name: "RoCreators",
+  name: "Spider Uncopylocked",
   tagline: "A place for Roblox developers.",
   description:
-    "RoCreators is a Roblox developer community. Connect with creators, showcase your work, discover opportunities and find talented developers.",
+    "Spider Uncopylocked is a Roblox developer community. Connect with creators, showcase your work, discover opportunities and find talented developers.",
   discordUrl: "https://discord.gg/j8jSZJ3GC",
   locale: "en",
 } as const;
