@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BriefcaseBusiness, Images, Trophy, UsersRound } from "lucide-react";
-import logo from "@/assets/spider-uncopylocked-logo.png.asset.json";
+import logo from "@/assets/spider-wordmark-new.png.asset.json";
 import { DiscordButton } from "@/components/site/DiscordButton";
 import { PortfolioCardView } from "@/components/site/PortfolioCardView";
 import { SpecialtyMarquee } from "@/components/site/SpecialtyMarquee";
@@ -78,8 +78,8 @@ function Index() {
           <img
             src={logo.url}
             alt=""
-            width={1920}
-            height={310}
+            width={1908}
+            height={306}
             fetchPriority="high"
             className="rise h-auto w-full max-w-[42rem]"
           />

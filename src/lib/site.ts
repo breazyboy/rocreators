@@ -12,6 +12,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { to: "/", label: "Home" },
   { to: "/portfolios", label: "Portfolios" },
+  { to: "/marketplace", label: "Game Marketplace" },
   { to: "/community", label: "Community" },
   { to: "/staff", label: "Staff" },
   { to: "/leaderboard", label: "Leaderboard" },

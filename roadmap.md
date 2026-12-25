@@ -22,3 +22,9 @@
 - Discord bot connection "ijava's Discord" (bot "RoCreators") is linked, but the bot is in no server yet. Waiting on the owner to add it to "RoCreators - Roblox Developers" with Manage Roles and to place its role above Verified and Unverified.
 - Waiting on the owner: Discord application Client ID and Client Secret for member Discord login (ask with the secure form once the callback address exists), and how new joiners get the Unverified role (the site cannot listen for joins live).
 - Not started: verification page (Discord login, Roblox profile phrase check, role swap, success screen), tables for links and attempt log.
+
+## Current marketplace completion
+- In progress: Roblox account phrase check, game ownership, selling/editing, browse and listing pages.
+- In progress: offers, private messages, saves, reports, notifications and independently checked transfer confirmations.
+- In progress: marketplace staff review, suspension and dispute controls; site navigation and new uploaded logo.
+- In progress: validation tests, browser checks and final verification.

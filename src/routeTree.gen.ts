@@ -17,8 +17,10 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PremiumRouteImport } from './routes/premium'
 import { Route as StaffRouteImport } from './routes/staff'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as MarketplaceIndexRouteImport } from './routes/marketplace.index'
 import { Route as PortfoliosIndexRouteImport } from './routes/portfolios.index'
 import { Route as PortfoliosHandleRouteImport } from './routes/portfolios.$handle'
+import { Route as AuthenticatedMarketplaceSellRouteImport } from './routes/_authenticated/marketplace.sell'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiMediaSplatRouteImport } from './routes/api/media.$'
 import { Route as ApiPublicDiscordCallbackRouteImport } from './routes/api/public/discord/callback'
@@ -63,6 +65,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const MarketplaceIndexRoute = MarketplaceIndexRouteImport.update({
+  id: '/marketplace/',
+  path: '/marketplace/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PortfoliosIndexRoute = PortfoliosIndexRouteImport.update({
   id: '/portfolios/',
   path: '/portfolios/',
@@ -73,6 +80,12 @@ const PortfoliosHandleRoute = PortfoliosHandleRouteImport.update({
   path: '/portfolios/$handle',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedMarketplaceSellRoute =
+  AuthenticatedMarketplaceSellRouteImport.update({
+    id: '/marketplace/sell',
+    path: '/marketplace/sell',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -104,7 +117,9 @@ export interface FileRoutesByFullPath {
   '/staff': typeof StaffRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portfolios/$handle': typeof PortfoliosHandleRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
   '/portfolios/': typeof PortfoliosIndexRoute
+  '/marketplace/sell': typeof AuthenticatedMarketplaceSellRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
@@ -119,7 +134,9 @@ export interface FileRoutesByTo {
   '/staff': typeof StaffRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portfolios/$handle': typeof PortfoliosHandleRoute
+  '/marketplace': typeof MarketplaceIndexRoute
   '/portfolios': typeof PortfoliosIndexRoute
+  '/marketplace/sell': typeof AuthenticatedMarketplaceSellRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
@@ -136,7 +153,9 @@ export interface FileRoutesById {
   '/staff': typeof StaffRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/portfolios/$handle': typeof PortfoliosHandleRoute
+  '/marketplace/': typeof MarketplaceIndexRoute
   '/portfolios/': typeof PortfoliosIndexRoute
+  '/_authenticated/marketplace/sell': typeof AuthenticatedMarketplaceSellRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/media/$': typeof ApiMediaSplatRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
@@ -153,7 +172,9 @@ export interface FileRouteTypes {
     | '/staff'
     | '/dashboard'
     | '/portfolios/$handle'
+    | '/marketplace/'
     | '/portfolios/'
+    | '/marketplace/sell'
     | '/api/auth/$'
     | '/api/media/$'
     | '/api/public/discord/callback'
@@ -168,7 +189,9 @@ export interface FileRouteTypes {
     | '/staff'
     | '/dashboard'
     | '/portfolios/$handle'
+    | '/marketplace'
     | '/portfolios'
+    | '/marketplace/sell'
     | '/api/auth/$'
     | '/api/media/$'
     | '/api/public/discord/callback'
@@ -184,7 +207,9 @@ export interface FileRouteTypes {
     | '/staff'
     | '/_authenticated/dashboard'
     | '/portfolios/$handle'
+    | '/marketplace/'
     | '/portfolios/'
+    | '/_authenticated/marketplace/sell'
     | '/api/auth/$'
     | '/api/media/$'
     | '/api/public/discord/callback'
@@ -200,6 +225,7 @@ export interface RootRouteChildren {
   PremiumRoute: typeof PremiumRoute
   StaffRoute: typeof StaffRoute
   PortfoliosHandleRoute: typeof PortfoliosHandleRoute
+  MarketplaceIndexRoute: typeof MarketplaceIndexRoute
   PortfoliosIndexRoute: typeof PortfoliosIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiMediaSplatRoute: typeof ApiMediaSplatRoute
@@ -265,6 +291,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/marketplace/': {
+      id: '/marketplace/'
+      path: '/marketplace'
+      fullPath: '/marketplace/'
+      preLoaderRoute: typeof MarketplaceIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/portfolios/': {
       id: '/portfolios/'
       path: '/portfolios'
@@ -278,6 +311,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/portfolios/$handle'
       preLoaderRoute: typeof PortfoliosHandleRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/marketplace/sell': {
+      id: '/_authenticated/marketplace/sell'
+      path: '/marketplace/sell'
+      fullPath: '/marketplace/sell'
+      preLoaderRoute: typeof AuthenticatedMarketplaceSellRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -312,10 +352,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedMarketplaceSellRoute: typeof AuthenticatedMarketplaceSellRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedMarketplaceSellRoute: AuthenticatedMarketplaceSellRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -330,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   PremiumRoute: PremiumRoute,
   StaffRoute: StaffRoute,
   PortfoliosHandleRoute: PortfoliosHandleRoute,
+  MarketplaceIndexRoute: MarketplaceIndexRoute,
   PortfoliosIndexRoute: PortfoliosIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiMediaSplatRoute: ApiMediaSplatRoute,

@@ -36,6 +36,13 @@
       "when": 1798077003138,
       "tag": "0004_game_marketplace",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798158541676,
+      "tag": "0005_marketplace_notifications_and_safe_edits",
+      "breakpoints": true
     }
   ]
 }

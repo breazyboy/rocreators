@@ -195,6 +195,42 @@ export type Database = {
           },
         ]
       }
+      marketplace_notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          listing_id: string
+          read_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          listing_id: string
+          read_at?: string | null
+          user_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          listing_id?: string
+          read_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketplace_notifications_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: false
+            referencedRelation: "marketplace_listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       marketplace_offers: {
         Row: {
           amount: number
@@ -694,6 +730,10 @@ export type Database = {
           target: string
           value?: number
         }
+        Returns: string
+      }
+      marketplace_save: {
+        Args: { actor: string; fields: Json; listing_id: string }
         Returns: string
       }
     }
